@@ -88,6 +88,9 @@ def _solve(data):
     if not by or m == 0:
         return ans
     use_dial = maxw <= 64 and len(by) <= 4
+    # Many distinct sources: one epoch-stamped pair serves every source, so
+    # no per-source list is allocated. Few sources: a fresh INF list each is
+    # cheaper than stamp checks in the relax loop.
     use_epoch = not use_dial and len(by) > 4
     shift = n.bit_length()
     mask = (1 << shift) - 1
